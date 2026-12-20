@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #
-# PreToolUse guard of AI Compass. It looks at every Bash command before Claude
+# PreToolUse guard of Northrepo. It looks at every Bash command before Claude
 # Code runs it and keeps the Git rules from REGELN.md:
 #   deny  push to a protected branch, force pushes, --mirror, --all, --tags,
 #         deleting a repository
 #   ask   merging a pull request, opening an issue, creating a repository,
 #         git reset --hard, git clean
 #
-# Protected branches: main and master. Other names: set AIC_PROTECTED_BRANCHES,
-# for example "main,develop". AIC_GUARD=off switches the guard off.
+# Protected branches: main and master. Other names: set NORTHREPO_PROTECTED_BRANCHES,
+# for example "main,develop". NORTHREPO_GUARD=off switches the guard off.
 #
 # The checks stand in guard_git.py next to this file. Output is a
 # permissionDecision JSON or nothing; the exit code is always 0. If the guard
@@ -21,7 +21,7 @@
 set -uo pipefail
 
 ask() {
-  printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"AI Compass: Der Git-Waechter konnte den Befehl nicht pruefen (%s). Bitte selbst pruefen."}}' "$1"
+  printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"Northrepo: Der Git-Waechter konnte den Befehl nicht pruefen (%s). Bitte selbst pruefen."}}' "$1"
   exit 0
 }
 

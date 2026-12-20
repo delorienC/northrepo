@@ -8,7 +8,7 @@ DUTIES = "## Pflichten aller Agenten"
 
 
 def pick(root, name):
-    own = pathlib.Path.home() / ".claude" / "ai-compass" / name
+    own = pathlib.Path.home() / ".claude" / "northrepo" / name
     return own if own.is_file() else root / name
 
 
@@ -24,11 +24,11 @@ def build(root, payload):
              f"Ausführliche Regeln (regeln/): {root / 'regeln'}\n"
              f"Skripte (scripts/): {root / 'scripts'}\n")
     if payload.get("hook_event_name") == "SubagentStart":
-        if not str(payload.get("agent_type", "")).startswith("ai-compass:"):
+        if not str(payload.get("agent_type", "")).startswith("northrepo:"):
             return ""
         return paths + "\n" + section(agents.read_text(encoding="utf-8"), DUTIES)
-    return ("# AI Compass ist aktiv\n\n" + paths
-            + "Die Agenten heißen hier ai-compass:<name>. Die CLAUDE.md des Projekts "
+    return ("# Northrepo ist aktiv\n\n" + paths
+            + "Die Agenten heißen hier northrepo:<name>. Die CLAUDE.md des Projekts "
               "geht diesen Regeln vor.\n\n" + rules.read_text(encoding="utf-8"))
 
 

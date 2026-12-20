@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Dieses Repo enthält AI Compass, ein Plugin für Claude Code: Agenten, Regeln, Skills und einen Git-Wächter. Hier liegt kein App-Code.
+Dieses Repo enthält Northrepo, ein Plugin für Claude Code: Agenten, Regeln, Skills und einen Git-Wächter. Hier liegt kein App-Code.
 
 @REGELN.md
 

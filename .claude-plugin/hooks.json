@@ -1,5 +1,5 @@
 {
-  "description": "AI Compass: lädt Regeln und Pflichten beim Start und prüft Git-Befehle",
+  "description": "Northrepo: lädt Regeln und Pflichten beim Start und prüft Git-Befehle",
   "hooks": {
     "SessionStart": [
       {

@@ -1,6 +1,6 @@
 # Agenten
 
-Wer was tut und was für alle gilt. Im Plugin heißen die Agenten `ai-compass:<name>`.
+Wer was tut und was für alle gilt. Im Plugin heißen die Agenten `northrepo:<name>`.
 
 | Nr. | Agent | Bereich | Aufgabe |
 |---|---|---|---|

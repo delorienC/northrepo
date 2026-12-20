@@ -33,7 +33,7 @@ class GuardTest(unittest.TestCase):
 
     def run_hook(self, payload, env=None):
         data = payload if isinstance(payload, str) else json.dumps(payload)
-        e = {k: v for k, v in os.environ.items() if not k.startswith("AIC_")}
+        e = {k: v for k, v in os.environ.items() if not k.startswith("NORTHREPO_")}
         e.update(env or {})
         r = subprocess.run([BASH, HOOK], input=data, capture_output=True, text=True, env=e, timeout=30)
         self.assertEqual(r.returncode, 0, r.stderr)
@@ -88,7 +88,7 @@ class GuardTest(unittest.TestCase):
         ])
 
     def test_guard_can_be_switched_off(self):
-        self.check([("git push origin main", "allow")], env={"AIC_GUARD": "off"})
+        self.check([("git push origin main", "allow")], env={"NORTHREPO_GUARD": "off"})
 
     def test_push_from_branch(self):
         self.check([
@@ -110,7 +110,7 @@ class GuardTest(unittest.TestCase):
         ], cwd=self.on_branch)
 
     def test_protected_branches_can_be_set(self):
-        env = {"AIC_PROTECTED_BRANCHES": "develop"}
+        env = {"NORTHREPO_PROTECTED_BRANCHES": "develop"}
         self.check([("git push origin develop", "deny"), ("git push origin main", "allow")], env=env)
 
     def test_questions(self):

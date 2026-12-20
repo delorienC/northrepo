@@ -158,14 +158,14 @@ def check_api(text):
 
 
 def main():
-    if os.environ.get("AIC_GUARD", "").lower() == "off":
+    if os.environ.get("NORTHREPO_GUARD", "").lower() == "off":
         return
     payload = json.load(sys.stdin)
     if payload.get("tool_name") != "Bash":
         return
     command = (payload.get("tool_input", {}).get("command") or "").replace("\\\n", " ")
     cwd = payload.get("cwd") or os.getcwd()
-    names = os.environ.get("AIC_PROTECTED_BRANCHES") or "main,master"
+    names = os.environ.get("NORTHREPO_PROTECTED_BRANCHES") or "main,master"
     protected = {n.strip() for n in names.split(",") if n.strip()}
     decisions = [d for text in [command] + nested_commands(command)
                  for d in check_command(text, cwd, protected)]
@@ -175,7 +175,7 @@ def main():
     json.dump({"hookSpecificOutput": {
         "hookEventName": "PreToolUse",
         "permissionDecision": kind,
-        "permissionDecisionReason": "AI Compass: " + reason,
+        "permissionDecisionReason": "Northrepo: " + reason,
     }}, sys.stdout)
 
 

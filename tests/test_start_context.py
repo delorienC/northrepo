@@ -31,7 +31,7 @@ class StartContextTest(unittest.TestCase):
         self.assertIn("Der Mensch hat das letzte Wort", out["additionalContext"])
 
     def test_own_rules_win(self):
-        own = self.home / ".claude" / "ai-compass"
+        own = self.home / ".claude" / "northrepo"
         own.mkdir(parents=True)
         (own / "REGELN.md").write_text("Meine Regel", encoding="utf-8")
         text = self.run_hook(hook_event_name="SessionStart")["additionalContext"]
@@ -39,7 +39,7 @@ class StartContextTest(unittest.TestCase):
         self.assertNotIn("Der Mensch hat das letzte Wort", text)
 
     def test_agent_gets_only_its_duties(self):
-        out = self.run_hook(hook_event_name="SubagentStart", agent_type="ai-compass:mara")
+        out = self.run_hook(hook_event_name="SubagentStart", agent_type="northrepo:mara")
         self.assertEqual(out["hookEventName"], "SubagentStart")
         self.assertIn("Nur empfehlen", out["additionalContext"])
         self.assertNotIn("## Besprechung", out["additionalContext"])

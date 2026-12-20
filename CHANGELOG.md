@@ -4,6 +4,8 @@ Alle nennenswerten Änderungen an Northrepo. Aufbau nach [Keep a Changelog](http
 
 ## Unveröffentlicht
 
+## 0.1.0 — 20.12.2026
+
 - Git-Wächter: erkennt auch ungewöhnlich geschriebene Pushes (`ma""in`, `m\ain`) und fragt nach, wenn ein Push nicht eindeutig lesbar ist (Variablen, Muster, Aliase, `xargs`). Ist er abgeschaltet oder geändert, steht das beim Start der Sitzung da.
 - README nennt die Grenzen von Wächter und Agenten genauer.
 - README empfiehlt ein eigenes GitHub-Konto für Claude.

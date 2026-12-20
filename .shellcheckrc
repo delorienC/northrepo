@@ -1,0 +1,9 @@
+# Settings for shellcheck in this repo. Checked by
+# scripts/check-shell.sh.
+
+# Follow "source" lines to the files they load.
+external-sources=true
+
+# SC1111: The scripts hand German texts to agents. Those texts use German
+# quotes („…“) on purpose; they are not mistyped ASCII quotes.
+disable=SC1111

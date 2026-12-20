@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ai-compass",
+  "description": "AI Compass: Assistenz und Prüfer für Entwicklungsprojekte.",
+  "owner": {
+    "name": "delorienC"
+  },
+  "plugins": [
+    {
+      "name": "ai-compass",
+      "source": "./",
+      "description": "Agenten, Skills, anpassbare Regeln und ein Git-Wächter."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "ai-compass",
+  "version": "0.1.0",
+  "description": "Assistenz und Prüfer für Entwicklungsprojekte: Agenten, Skills, anpassbare Regeln und ein Git-Wächter.",
+  "author": {
+    "name": "delorienC",
+    "url": "https://github.com/delorienC"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "agents": [
+    "./.claude/agents/adam.md",
+    "./.claude/agents/angelo.md",
+    "./.claude/agents/diana.md",
+    "./.claude/agents/felix.md",
+    "./.claude/agents/john-doe.md",
+    "./.claude/agents/kassandra.md",
+    "./.claude/agents/konstantin.md",
+    "./.claude/agents/lena.md",
+    "./.claude/agents/mara.md",
+    "./.claude/agents/nora.md",
+    "./.claude/agents/susi.md",
+    "./.claude/agents/themis.md",
+    "./.claude/agents/torsten.md"
+  ],
+  "skills": [
+    "./.claude/skills/"
+  ],
+  "hooks": "./.claude-plugin/hooks.json"
+}

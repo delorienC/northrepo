@@ -1,4 +1,4 @@
-![Ein goldener Kompass vor einem Sternenhimmel, daneben der Schriftzug „Northrepo: Zeigt deinem Repo, wo Norden ist“](assets/banner.jpg)
+![Ein Wegweiser aus Holz mit einer Laterne in einer verschneiten Berglandschaft, daneben der Schriftzug „Northrepo: Zeigt deinem Repo, wo Norden ist“](assets/banner.jpg)
 
 # Northrepo
 
@@ -10,7 +10,7 @@ Die Regeln sind Vorschläge, keine Wahrheit. Pass sie an deine Arbeit an.
 
 **Northrepo zeigt deinem Repo, wo Norden ist.**
 
-Eine Kompassnadel zeigt nach Norden, den Weg gehst du selbst. So ist auch dieses Projekt gedacht: Die Regeln und Agenten geben Orientierung bei der Arbeit mit KI, die Entscheidung bleibt beim Menschen.
+Ein Wegweiser zeigt die Richtung, den Weg gehst du selbst. So ist auch dieses Projekt gedacht: Die Regeln und Agenten geben Orientierung bei der Arbeit mit KI, die Entscheidung bleibt beim Menschen.
 
 ## Installieren
 

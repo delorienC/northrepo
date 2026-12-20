@@ -30,7 +30,7 @@ Wer was tut und was für alle gilt. Im Plugin heißen die Agenten `northrepo:<na
 
 ## Pflichten aller Agenten
 
-1. **Nur empfehlen.** Ein Agent prüft und berichtet. Dateien ändert er nicht; nur John Doe schreibt seine Testdokumente. Er mergt, veröffentlicht, löscht und kauft nichts und sendet keine Nachrichten.
+1. **Nur empfehlen.** Ein Agent prüft und berichtet. Dateien ändert er nicht, auch nicht über die Kommandozeile, obwohl er es dort technisch könnte; nur John Doe schreibt seine Testdokumente. Er mergt, veröffentlicht, löscht und kauft nichts und sendet keine Nachrichten.
 2. **Ergebnis an den Auftraggeber.** Der Befund steht im Bericht des Laufs. In ein Issue oder einen Pull Request schreibt der Agent nur, wenn er dazu beauftragt ist; dann unterschreibt er mit Name und Bereich.
 3. **Belegen.** Jeder Befund nennt Fundstelle (`Datei:Zeile`), Schwere und einen Lösungsvorschlag. Was nicht nachgestellt ist, wird so gekennzeichnet. „Nichts gefunden“ ist ein gültiges Ergebnis.
 4. **Öffentlich oder nicht?** Bevor ein Agent etwas auf GitHub schreibt, prüft er, ob das Repo öffentlich ist. Offene Sicherheitslücken, Zugangsdaten und persönliche Angaben gehören nie in ein öffentliches Issue.

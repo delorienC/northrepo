@@ -5,17 +5,19 @@
 #   deny  push to a protected branch, force pushes, --mirror, --all, --tags,
 #         deleting a repository
 #   ask   merging a pull request, opening an issue, creating a repository,
-#         git reset --hard, git clean
+#         git reset --hard, git clean, and a push that cannot be read clearly
+#         (variables, patterns, aliases, xargs)
 #
 # Protected branches: main and master. Other names: set NORTHREPO_PROTECTED_BRANCHES,
-# for example "main,develop". NORTHREPO_GUARD=off switches the guard off.
+# for example "main,develop". NORTHREPO_GUARD=off switches the guard off; the
+# start of every session then says so.
 #
 # The checks stand in guard_git.py next to this file. Output is a
 # permissionDecision JSON or nothing; the exit code is always 0. If the guard
 # itself fails, it asks instead of staying silent.
 #
 # This guard supports working discipline. It is not a security boundary: it
-# does not see commands inside scripts, aliases, $(...), backticks or other
+# does not see commands inside scripts, stored aliases, quoted $(...) or other
 # languages.
 
 set -uo pipefail

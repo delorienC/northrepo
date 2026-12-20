@@ -79,6 +79,50 @@ class GuardTest(unittest.TestCase):
             ("git --git-dir=/x/.git push", "ask"),
         ], cwd=self.on_branch)
 
+    def test_unusual_spellings(self):
+        """The shell reads all of these as a push to main."""
+        self.check([
+            ('git push origin ma""in', "deny"),
+            ("git push origin ma''in", "deny"),
+            ("git push origin m'ai'n", "deny"),
+            ("git push origin m\\ain", "deny"),
+            ('git pu""sh origin main', "deny"),
+            ("g\\it push origin main", "deny"),
+            ("git push origin x:heads/main", "deny"),
+            ("echo $(git push origin main)", "deny"),
+            ("bash -c $'git push origin main'", "deny"),
+        ], cwd=self.on_branch)
+
+    def test_unclear_push_asks(self):
+        self.check([
+            ("git push origin 'refs/heads/*:refs/heads/*'", "ask"),
+            ("git push origin refs/heads/*:refs/heads/*", "ask"),
+            ("git push origin {main,x}", "ask"),
+            ("git push origin $'main'", "ask"),
+            ("git push origin :", "ask"),
+            ("`git push origin main`", "ask"),
+            ("g=git; $g push origin main", "ask"),
+            ("${g} push origin main", "ask"),
+            ('c="git push origin main"; $c', "ask"),
+            ("p=push; git $p origin main", "ask"),
+            ("git -c alias.p=push p origin main", "ask"),
+            ("echo main | xargs git push origin", "ask"),
+        ], cwd=self.on_branch)
+
+    def test_unusual_but_harmless(self):
+        self.check([
+            ('git push origin "fix/1-x"', "allow"),
+            ("git push origin fix/ma''in-menu", "allow"),
+            ("$ANDROID_HOME/platform-tools/adb push a.txt /sdcard/", "allow"),
+            ('"$HOME/bin/tool" --version', "allow"),
+            ('git commit -m "git push: ma\\"in"', "allow"),
+            ("find . -name '*.md' -exec grep -l push {} \\;", "allow"),
+            ("git -c color.ui=never log --oneline", "allow"),
+            ('G="env -u X gh"; $G pr comment 1 --body "git push origin main"', "allow"),
+            ("git checkout -- main && git push", "allow"),
+            ("git push origin docs/heads/main-page", "allow"),
+        ], cwd=self.on_branch)
+
     def test_harmless_text(self):
         self.check([
             ("git push origin fix/1-x # main", "allow"),

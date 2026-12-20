@@ -1,3 +1,5 @@
+![Ein goldener Kompass vor einem Sternenhimmel, daneben der Schriftzug AI Compass](assets/banner.jpg)
+
 # AI Compass (AIC)
 
 ## Warum der Name?

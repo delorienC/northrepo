@@ -48,6 +48,18 @@ Liegt dort eine eigene `REGELN.md` oder `AGENTEN.md`, gilt sie statt der mitgeli
 
 Heißt dein geschützter Branch nicht `main` oder `master`, setze die Umgebungsvariable `NORTHREPO_PROTECTED_BRANCHES`, zum Beispiel auf `main,develop`. Mit `NORTHREPO_GUARD=off` schaltest du den Wächter ab. Beides gehört in den Abschnitt `env` deiner `~/.claude/settings.json`.
 
+## Empfehlung: ein eigenes Konto für Claude
+
+Gib Claude ein eigenes GitHub-Konto. Dann siehst du auch später noch, was du entschieden hast und was Claude getan hat. So entsteht auch Northrepo: Commits und Pull Requests kommen vom Konto für Claude, die Entscheidungen von [delorienC](https://github.com/delorienC).
+
+1. Leg das Konto selbst auf GitHub an, mit eigener E-Mail-Adresse. Schreib in das Profil, dass hier eine KI arbeitet und wem das Konto gehört.
+2. Lade es in dein Repo ein, nur mit Schreibrechten.
+3. Melde es getrennt von deinem eigenen an: `GH_CONFIG_DIR=~/.config/gh-claude gh auth login`
+4. Trag `GH_CONFIG_DIR` mit dem vollen Pfad zu diesem Ordner im Abschnitt `env` deiner `~/.claude/settings.json` ein, damit Claude dieses Konto benutzt.
+5. Bitte Claude, auch seine Commits unter Name und E-Mail-Adresse dieses Kontos zu schreiben.
+
+GitHub nennt das ein Maschinenkonto. Erlaubt ist **ein** kostenloses zusätzlich zu deinem persönlichen Konto. Es darf nur für automatisierte Arbeit da sein, und du bist für alles verantwortlich, was es tut. Maßgeblich sind die [Nutzungsbedingungen von GitHub](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), Abschnitt B.3 (Stand: 27. April 2026).
+
 ## Bitte vorher lesen
 
 - **Claude führt Befehle auf deinem Rechner aus.** Arbeite mit einem Backup und probiere Northrepo zuerst in einer Testumgebung aus.

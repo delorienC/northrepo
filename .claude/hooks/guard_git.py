@@ -7,11 +7,16 @@ import subprocess
 import sys
 
 SEPARATOR = re.compile(r"&&|\|\||[;|\n&]")
-GIT = r"(?:^|[\s(/])git(?:\s+-[Cc]\s+\S+|\s+--[\w-]+(?:=\S+)?)*\s+"
+GIT = r"(?:^|[\s(/`])git(?:\s+-[Cc]\s+\S+|\s+--[\w-]+(?:=\S+)?)*\s+"
 HEREDOC = re.compile(r"<<-?\s*['\"]?(\w+)['\"]?")
 SHELL_HEREDOC = re.compile(r"(?<![\w.-])(?:ba|da|k|z)?sh\s*<<-?\s*['\"]?(\w+)['\"]?")
 QUOTED = r"(?:'([^']*)'|\"((?:[^\"\\]|\\.)*)\")"
-NESTED = re.compile(r"(?:\b(?:ba|da|k|z)?sh\s+(?:-\w+\s+)*-\w*c\s+|\beval\s+)" + QUOTED, re.S)
+NESTED = re.compile(r"(?:\b(?:ba|da|k|z)?sh\s+(?:-\w+\s+)*-\w*c\s+|\beval\s+)\$?" + QUOTED, re.S)
+MASK = "\x01"
+UNCLEAR_TARGET = re.compile(r"[$`*?\[\]{}\\" + MASK + "]")
+VARIABLE_PUSH = re.compile(
+    r"(?:^|\s)(?:\$\{?\w+\}?|\$\([^)]*\bgit\b[^)]*\)|`[^`]*\bgit\b[^`]*`)(?:\s+-\S+(?:\s+[^\s-]\S*)?)*\s+push\b")
+UNCLEAR = "Der Befehl ist nicht eindeutig lesbar. Nur bestaetigen, wenn er nicht auf einen geschuetzten Branch pusht."
 GH = r"\bgh(?:\s+-\S+(?:\s+[\w./-]+)?)*\s+"
 GH_FLAGS = r"(?:\s+-\S+(?:\s+[\w./-]+)?)*\s+"
 API_READ = re.compile(r"(?:-X|--method)[\s=]*GET\b", re.I)
@@ -38,14 +43,35 @@ def strip_heredocs(text):
 def mask_quotes(text, keep_words):
     """Hides quoted text, so a commit message never counts as a command.
 
-    keep_words keeps short quoted words such as "main" or "HEAD:main".
+    keep_words keeps short quoted words such as "main" or "HEAD:main" and
+    drops empty quotes, as the shell does: ma""in is main.
     """
     def replace(match):
         inner = match.group(1) if match.group(1) is not None else match.group(2)
-        if keep_words and re.fullmatch(r"[\w./:+~$={}-]+", inner):
+        if keep_words and re.fullmatch(r"[\w./:+~$={}-]*", inner):
             return inner
-        return "Q" * len(match.group(0))
+        return (MASK if keep_words else "Q") * len(match.group(0))
     return re.sub(QUOTED, replace, text, flags=re.S)
+
+
+def readable(text):
+    """The command as the shell reads it: quotes resolved, m\\ain is main."""
+    visible = mask_quotes(strip_heredocs(text), keep_words=True)
+    visible = re.sub(r"\\([^\s;|&])", r"\1", visible)
+    return re.sub(r"(?m)(^|\s)#.*$", "", visible)
+
+
+def is_hidden_push(part, text):
+    """A push whose command word is a variable, an alias or fed by xargs."""
+    if re.search(r"\bgit\b.*\salias\.", part) and re.search(r"-c\s", part):
+        return True
+    if re.search(r"\bxargs\b.*\bgit\b.*\bpush\b", part) or re.search(GIT + r"\$", part):
+        return True
+    if VARIABLE_PUSH.search(part):
+        return True
+    first = re.match(r"\s*\$\{?(\w+)\}?(?:\s|$)", part)
+    return bool(first and re.search(
+        r"\b" + first.group(1) + r"=['\"]?[^;\n]*\bgit\b[^;\n]*\bpush\b", text))
 
 
 def nested_commands(text, depth=0):
@@ -75,10 +101,11 @@ def current_branch(part, before, cwd):
     """
     if "--git-dir" in part or "--work-tree" in part:
         return ""
-    switched = re.findall(GIT + r"(?:switch|checkout)((?:[ \t]+[^\s;&|]+)+)", before)
-    names = [a for a in switched[-1].split() if not a.startswith("-")] if switched else []
-    if names:
-        return names[0]
+    for found in reversed(re.findall(GIT + r"(?:switch|checkout)((?:[ \t]+[^\s;&|]+)+)", before)):
+        words = found.split()
+        names = [w for w in words if not w.startswith("-")]
+        if names and "--" not in words:
+            return names[0]
     paths = (re.findall(r"\s-C\s+(\S+)", part)
              or re.findall(r"(?:^|[;&|(\n]\s*)(?:cd|pushd)\s+([^\s;&|]+)", before)[-1:])
     folder = os.path.join(cwd, *[os.path.expanduser(os.path.expandvars(p)) for p in paths])
@@ -96,26 +123,27 @@ def check_push(part, before, cwd, protected):
     refs = [a for a in args if not a.startswith("-")][1:]
     if any(r.startswith("+") for r in refs):
         return "deny", "Force-, Mirror-, All- und Tag-Pushes sind gesperrt."
-    targets = [r.split(":")[-1].removeprefix("refs/heads/") for r in refs] or ["HEAD"]
+    targets = [re.sub(r"^(?:refs/)?heads/", "", r.split(":")[-1]) for r in refs] or ["HEAD"]
     targets = [current_branch(part, before, cwd) if t in ("HEAD", "@") else t for t in targets]
     for target in targets:
-        if not target or "$" in target or "`" in target:
-            return "ask", "Der Ziel-Branch ist nicht erkennbar. Nur bestaetigen, wenn er nicht geschuetzt ist."
         if target in protected:
             return "deny", f"Kein Push auf {target}. Jede Aenderung laeuft ueber Branch und Pull Request."
+    if any(not t or UNCLEAR_TARGET.search(t) for t in targets):
+        return "ask", "Der Ziel-Branch ist nicht erkennbar. Nur bestaetigen, wenn er nicht geschuetzt ist."
     return None
 
 
 def check_command(text, cwd, protected):
     """Returns all decisions for one command line as (kind, reason)."""
-    visible = mask_quotes(strip_heredocs(text), keep_words=True)
-    visible = re.sub(r"(?m)(^|\s)#.*$", "", visible)
+    visible = readable(text)
     position = 0
     for part in SEPARATOR.split(visible):
         start = visible.find(part, position)
         position = start + len(part)
-        if re.match(r"\s*(?:echo|printf)\b", part):
+        if re.match(r"\s*(?:echo|printf)\b", part) and not re.search(r"\$\(|`", part):
             continue
+        if is_hidden_push(part, text):
+            yield "ask", UNCLEAR
         if re.search(GIT + r"push\b", part):
             decision = check_push(part, visible[:start], cwd, protected)
             if decision:

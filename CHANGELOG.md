@@ -4,6 +4,8 @@ Alle nennenswerten Änderungen an Northrepo. Aufbau nach [Keep a Changelog](http
 
 ## Unveröffentlicht
 
+- README sagt klar, dass keine Erlaubnis für kommerzielle Nutzung angeboten wird. Die Lizenz ist unverändert.
+
 ## 0.1.0 — 20.12.2026
 
 - Git-Wächter: erkennt auch ungewöhnlich geschriebene Pushes (`ma""in`, `m\ain`) und fragt nach, wenn ein Push nicht eindeutig lesbar ist (Variablen, Muster, Aliase, `xargs`). Ist er abgeschaltet oder geändert, steht das beim Start der Sitzung da.

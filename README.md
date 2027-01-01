@@ -79,7 +79,7 @@ GitHub nennt das ein Maschinenkonto. Erlaubt ist **ein** kostenloses zusätzlich
 Northrepo steht unter der [PolyForm Noncommercial License 1.0.0](LICENSE.md). Kurz gesagt, maßgeblich ist der Lizenztext:
 
 - **Erlaubt:** nutzen, ändern und weitergeben für nicht kommerzielle Zwecke. Dazu gehören privates Lernen, Hobby, Forschung und Test sowie die Nutzung durch gemeinnützige Organisationen, Bildungs- und Forschungseinrichtungen und Behörden.
-- **Nicht erlaubt:** verkaufen oder für kommerzielle Zwecke nutzen, zum Beispiel im Geschäftsbetrieb eines Unternehmens oder für bezahlte Aufträge. Das geht nur nach schriftlicher Erlaubnis.
+- **Nicht erlaubt:** verkaufen oder für kommerzielle Zwecke nutzen, zum Beispiel im Geschäftsbetrieb eines Unternehmens oder für bezahlte Aufträge. Eine Erlaubnis dafür biete ich nicht an, Northrepo ist mein privates Experiment.
 - **Beim Weitergeben:** Der Lizenztext oder sein Link und der Vermerk „Required Notice“ bleiben dabei. Bitte gib Northrepo nicht als dein eigenes Werk aus.
 
 Es gilt die gesetzliche Haftung.
